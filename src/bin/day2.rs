@@ -6,7 +6,7 @@ fn main() -> Result<()> {
     let path = std::env::args().nth(1).expect("Expected a path to a puzzle input.");
     
     println!("Day (2) - Part (1): {}", part1(&path)?);
-    println!("Day (2) - Part (2): {:?}", part2(&path)?);
+    println!("Day (2) - Part (2): {}", part2(&path)?);
 
     Ok(())
 }
@@ -40,9 +40,22 @@ fn part1(path: &str) -> Result<usize> {
 fn part2(path: &str) -> Result<usize> {
     let input = std::fs::read_to_string(path)?;
     
-    let waypoint_map = HashMap::<char, usize>::from_iter("oygbvr".chars().rev().enumerate().map(|e| (e.1, e.0)));
+    let waypoint_map = HashMap::<char, usize>::from_iter(
+        "oygbvr"
+            .chars()
+            .rev()
+            .enumerate()
+            .map(|e| (e.1, e.0)
+        )
+    );
+
     let mut program = input.chars().collect::<Vec<char>>();
-    program.sort_by(|a, b| waypoint_map.get(a).unwrap().cmp(waypoint_map.get(b).unwrap()));
+    program.sort_by(|a, b| {
+        waypoint_map
+            .get(a)
+            .unwrap()
+            .cmp(waypoint_map.get(b).unwrap())
+    });
 
     let res = program
         .iter()
