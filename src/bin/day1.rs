@@ -1,7 +1,7 @@
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
 fn main() -> Result<()> {
-    let path = std::env::args().nth(2).expect("Expected a path to a puzzle input.");
+    let path = std::env::args().nth(1).expect("Expected a path to a puzzle input.");
     
     println!("Day (1) - Part (1): {}", part1(&path)?);
     println!("Day (1) - Part (2): {}", part2(&path)?);
